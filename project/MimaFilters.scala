@@ -34,6 +34,9 @@ object MimaFilters extends AutoPlugin {
 
     // private[scala] member used by Properties and by REPL
     ProblemFilters.exclude[DirectMissingMethodProblem]("scala.util.Properties.consoleIsTerminal"),
+
+    // #8835
+    ProblemFilters.exclude[ReversedMissingMethodProblem]("scala.reflect.runtime.SynchronizedOps#SynchronizedBaseTypeSeq.scala$reflect$runtime$SynchronizedOps$SynchronizedBaseTypeSeq$$super$maxDepthOfElems"),
   )
 
   override val buildSettings = Seq(
