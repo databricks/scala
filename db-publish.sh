@@ -2,7 +2,7 @@
 
 set -eo pipefail
 
-PATCHLEVEL="7"
+PATCHLEVEL="8"
 
 # Release jars must be built on JDK 8 (see AGENTS.md). The sbt launcher runs `java` from PATH; other launchers use
 # $JAVA_HOME/bin/java. Check both.
