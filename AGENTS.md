@@ -42,10 +42,14 @@ scala-reflect (and scalap on 2.12) and uploads them. No CI job publishes; `.gith
 
 ### Checks before the upload
 
-- Compare the new jars with the previous release, entry by entry: only the classes of the changes in the release and
-  the version strings in `META-INF/MANIFEST.MF` and `*.properties` may differ. Explain each other difference.
-- scala-library and scala-reflect are compiled by the public STARR, not by the fork compiler. Thus a compiler-only
-  change does not change their classes. If you change the STARR, check the library and reflect for binary changes.
+- Compare the new jars with the previous release: entry lists, then the classes (`javap -c -p`, the ScalaSignature).
+  Which differences are expected depends on the release: a change to library or reflect sources, a new upstream base
+  version or a new STARR changes many classes. Check that each difference follows from the changes in the release, and
+  write the notable ones into the release PR, in particular removed or changed public or protected members (binary
+  compatibility for code compiled against the previous release).
+- With the public STARR (the default in `db-publish.sh`), scala-library and scala-reflect are compiled by the public
+  compiler, not by the fork compiler. Thus a change to the compiler alone does not change their classes; it changes
+  only code that the new compiler compiles later.
 - The javadoc jars are not reproducible between two runs; the binary and sources jars are.
 
 ### On Databricks machines
